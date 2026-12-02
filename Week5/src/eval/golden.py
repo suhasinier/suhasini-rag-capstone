@@ -6,7 +6,7 @@ from collections import Counter
 
 def validate_golden_set(file_path):
     """
-    Validate the Week 5 Golden Set JSONL file.
+    Validate the M1 Golden Set JSONL file.
 
     Checks:
     1. File exists and contains valid JSON entries.
@@ -32,7 +32,7 @@ def validate_golden_set(file_path):
             except json.JSONDecodeError as error:
                 raise ValueError(
                     f"Invalid JSON on line {line_number}: {error}"
-                )
+                ) from error
 
             if not isinstance(entry, dict):
                 raise ValueError(
@@ -65,18 +65,21 @@ def validate_golden_set(file_path):
     buckets = []
 
     for entry in entries:
-        prefix = entry["notes"].split(".", 1)[0].strip()
+        notes = entry["notes"].strip()
 
-        if prefix == "happy-path":
+        # Accept category followed by either ';' or '.'
+        category = notes.split(";", 1)[0].split(".", 1)[0].strip()
+
+        if category == "happy-path":
             buckets.append("happy")
-        elif prefix == "harder":
+        elif category == "harder":
             buckets.append("harder")
-        elif prefix == "edge":
+        elif category == "edge":
             buckets.append("edge")
         else:
             raise ValueError(
                 f"Unknown coverage category in entry {entry['id']}: "
-                f"{prefix}"
+                f"{category}"
             )
 
     coverage = dict(Counter(buckets))

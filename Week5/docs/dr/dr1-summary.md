@@ -1,27 +1,31 @@
-# DR #1 Summary — M1
+# DR#1 – Capstone Design Review Summary
 
-## 1. What You Built
+## 1. What I'm Building
 
-This capstone is an AI-powered CBSE Class 9 Curriculum Assistant for teachers and students. Teachers can use it to find curriculum information while planning lessons and assessments, while students can directly ask questions to clarify curriculum-related concepts. The goal is to reduce manual searching across CBSE curriculum documents and provide concise, evidence-grounded answers. By M1, the W4 API foundation (`/ask`, `/ask_batched`, and `/health`) is in place, along with a 20-question Golden Set and an evaluation layer using LLM-as-judge, pairwise prompt comparison, and Critic-Creator experiments. This establishes a baseline for measuring the impact of retrieval and later RAG improvements.
+I am building an AI-powered CBSE Class 9 Curriculum Assistant for the 2026–27 academic year. It will help users find and understand information from official CBSE curriculum documents. Users can ask questions in natural language and receive concise, evidence-based answers with relevant source references. The system will focus on curriculum requirements, subject-specific information, assessment patterns and learning outcomes. It will not provide unsupported answers when the available documents do not contain sufficient evidence.
 
-## 2. What You Measured
+## 2. For Whom
 
-The W5 `eval-run-001` baseline evaluated all 20 Golden Set questions. Average accuracy was **3.35/4.00**, average groundedness was **3.30/4.00**, and average format was **3.70/4.00**. Accuracy scores were 4 for 10 entries, 3 for 8, 2 for 1, and 1 for 1. The weaker results were concentrated mainly in harder and edge questions, particularly g019 and g020.
+The primary stakeholders are CBSE Class 9 teachers who need to locate curriculum information quickly while planning lessons and answering student queries. Students are the secondary stakeholders, using the assistant to understand syllabus requirements and subject-related information. The project sponsor is interested in answer correctness, groundedness, retrieval performance and controlling the cost of generating responses.
 
-The pairwise comparison produced 2 V1 wins, 3 V2 wins, 7 ties, and 8 ambiguous results, with a 40% position-bias indicator. The result is inconclusive; neither prompt can be declared the winner. The Critic-Creator experiments on g019 and g015 both converged in Round 1 with scores of 4/4/4. These runs demonstrate early convergence, but not improvement through critic feedback.
+## 3. Architecture Today
 
-## 3. Top 3 Things I Want to Discuss
+The current foundation is a FastAPI application with three endpoints: `/ask` for individual questions, `/ask_batched` for batch questions and `/health` for checking service availability. The API uses a six-field Answer schema containing content, cost, retries, confidence, sources and schema version. The current implementation establishes the API contract; retrieval-grounded answer generation is part of the planned architecture. The project uses a selected CBSE curriculum corpus as its knowledge source. Evaluation is supported through a 20-question Golden Set and separate evaluation experiments.
 
-1. **Evaluation:** Are the current accuracy and groundedness results suitable as the M1 baseline, or should the evaluation rubric be refined before later retrieval experiments?
+## 4. KPI Targets
 
-2. **Prompt comparison:** Given the 40% position-bias indicator and eight ambiguous results, what changes would make future prompt comparisons more reliable?
+The three sponsor KPIs are:
 
-3. **RAG improvement:** Which retrieval strategy should be prioritised to improve answers to harder and edge questions while keeping cost under control?
+- **Retrieval Hit Rate@5:** Target of at least 85% by Week 12. This has not yet been measured in the current M1 baseline.
+- **Answer Groundedness:** Current score is 3.30/4 (82.5%), with a Week 12 target of at least 90% (3.60/4).
+- **Answer Correctness:** Current score is 3.35/4 (83.75%), with a Week 12 target of at least 85% (3.40/4).
 
-## 4. What I’ll Defend If Asked
+These current scores come from the Week 5 LLM-as-judge evaluation. They are baseline measurements, not final performance results. The format score was 3.70/4.
 
-- **Why gpt-4o-mini?** W4 showed broadly similar answer quality to gpt-4o at substantially lower cost. Therefore, gpt-4o-mini is the default, while gpt-4o can be considered for harder cases.
+## 5. Trade-offs Already Made
 
-- **Why a 20-question Golden Set?** It provides a fixed evaluation baseline covering 14 happy-path, 4 harder, and 2 edge questions, allowing later improvements to be measured consistently.
+I selected `gpt-4o-mini` as the default model because it offers a lower-cost option while providing suitable answer quality for the project. The more capable `gpt-4o` remains a possible fallback for difficult questions. I also adopted API schema version v1, allowing additive changes while requiring a new version for breaking changes. In prompt comparison, V1 won two cases, V2 won three, seven were ties and eight were ambiguous. Therefore, there was no clear winner. The Critic-Creator experiment produced 4/4/4 scores for g019 and g015 in Round 1, but this does not establish consistent improvement.
 
-- **Why not declare a prompt winner?** The pairwise experiment had eight ambiguous cases and a 40% position-bias indicator. Although V2 had three wins against V1's two, the evidence is insufficient to declare either prompt superior.
+## 6. What I'm Uncertain About
+
+I still need to determine which retrieval and ranking approach will work best for questions requiring information from multiple sections or documents. I also need to improve confidence calibration and ensure that cited sources genuinely support each answer. The current evaluation results show that some questions need further attention, particularly questions involving information outside the available curriculum scope. I will need additional testing with retrieval-grounded answers to establish whether the planned architecture improves correctness and groundedness while keeping costs within the agreed budget.
