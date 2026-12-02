@@ -2,29 +2,29 @@
   {
     "id": "g001",
     "question": "What is the purpose of a curriculum in school education?",
-    "winner": "tie",
-    "position_bias": false,
+    "winner": "ambiguous",
+    "position_bias": true,
     "forward": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate, grounded, and complete answers to the question about the purpose of a curriculum in school education. They both emphasize the structured framework of the curriculum, its role in meeting educational standards, and its importance in guiding educators. Additionally, both responses mention the curriculum's role in preparing students for future opportunities and fostering key skills. The clarity and format are also similar, making it difficult to distinguish one as better than the other. Therefore, it is a tie."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more detailed and clearer explanation of the purpose of a curriculum in school education. It thoroughly covers the key aspects such as guidance for teachers, learning goals, organization, assessment, standardization, and skill development. These points are well-structured and provide a comprehensive understanding of the curriculum's role. \n\nCandidate B, while also covering similar points, lacks the structured detail and clarity found in Candidate A's response. Specifically, Candidate A's response more explicitly mentions the organization of subjects and the standardization benefits, which Candidate B touches on but not with the same clarity or detail. Therefore, Candidate A is the better choice due to its thoroughness and clarity."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide concise and accurate descriptions of the purpose of a curriculum in school education. They mention the structured framework, guidance for educators, alignment with educational standards, and the development of student knowledge and skills. Both answers are grounded, complete, and clear, effectively covering the important aspects of the question. Neither candidate is meaningfully better than the other."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive and nuanced explanation of the purpose of a curriculum in school education. Both candidates cover similar key points, such as guidance for teachers, setting learning goals, and standardization or consistency. However, Candidate A adds additional dimensions such as holistic development, adaptability, and cultural relevance, which enhance the completeness of the answer. These aspects highlight the broader role of the curriculum in fostering social, emotional, and cultural growth, which Candidate B does not address. Therefore, Candidate A is more complete and grounded in covering the multi-faceted purpose of a curriculum."
     }
   },
   {
     "id": "g002",
     "question": "What are learning outcomes and why are they important?",
-    "winner": "tie",
-    "position_bias": false,
+    "winner": "ambiguous",
+    "position_bias": true,
     "forward": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and clear descriptions of what learning outcomes are, highlighting their role in setting expectations for learners and educators. They both emphasize the importance of alignment between teaching, assessment, and educational goals, contributing to effective curriculum development and program evaluation. While phrased differently, both answers cover the essential points with clarity, accuracy, and completeness, making them equally strong."
+      "reasoning": "Both Candidate A and Candidate B provide accurate and grounded explanations of what learning outcomes are and their importance. Both responses cover the essential aspects, such as clarity, focus, assessment, and guiding instruction. While Candidate B mentions the lack of explicit learning outcomes in the CBSE Class 9 curriculum, which is additional context-specific detail, both answers remain equally clear and structured in their explanations. Therefore, neither candidate is meaningfully better than the other across the comparison criteria, resulting in a tie."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both candidates A and B provide accurate and grounded definitions of learning outcomes. They both explain their importance in providing clear goals and aligning educational activities, with Candidate A emphasizing the focus on necessary skills and knowledge, and Candidate B mentioning the role in evaluating educational programs. Each answer is clear and well-structured without any unsupported claims, and they cover the essential aspects of the question equally well. Thus, there is no significant difference between them to choose one over the other."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive and detailed explanation of both what learning outcomes are and why they are important. A covers a wider range of points, such as clarity and focus, measurement of progress, guidance for instruction, accountability, and encouragement of higher-order thinking. Additionally, Candidate A mentions how learning outcomes are integrated into the CBSE Class 9 curriculum, which adds context and depth to the explanation. Candidate B, while clear, offers a more general and less detailed explanation, missing some important aspects like accountability and higher-order thinking emphasized by Candidate A."
     }
   },
   {
@@ -33,96 +33,96 @@
     "winner": "ambiguous",
     "position_bias": true,
     "forward": {
-      "winner": "B",
-      "reasoning": "Candidate B provides a more comprehensive answer by not only addressing how assessments help in evaluating student learning and providing feedback, but also highlighting their role in guiding instructional practices, informing curriculum development, and educational policies. Candidate A focuses more on feedback and motivation without addressing the broader implications for curriculum and policy, making Candidate B's response more complete and accurate in capturing the multifaceted role of assessments in school education."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive and detailed answer on the role of assessment in school education compared to Candidate B. A addresses more aspects, such as 'Setting Goals,' 'Recognizing Progress,' 'Preparing for Exams,' and 'Informing Parents,' which candidate B does not mention. These additional points provide a broader understanding of the role assessment plays. Furthermore, Candidate A clearly structures the response with specific sections and uses bold headings, enhancing clarity and format."
     },
     "reverse": {
       "winner": "tie",
-      "reasoning": "Both candidates provide accurate descriptions of the role of assessment in school education. Candidate A emphasizes assessment's role in evaluating learning, providing feedback, guiding instructional practices, and informing educational policies. Candidate B highlights feedback on learning, instructional strategies, motivation, and student ownership of learning. Both answers are grounded, complete, and clear, covering similar aspects effectively. Thus, neither candidate is meaningfully better than the other; they both provide a comprehensive understanding of the topic."
+      "reasoning": "Both candidates provide comprehensive explanations of the role of assessment in school education, addressing various aspects such as measurement of learning, feedback, guiding learning, and accountability. Candidate A and B both mention the role of assessments in informing instruction and setting goals. Candidate A includes an additional point specifically about the CBSE curriculum, but the core information and points provided by both candidates are similar and equally grounded in the context of school education. Therefore, neither stands out as substantially better than the other, leading to a tie decision."
     }
   },
   {
     "id": "g004",
     "question": "What does competency-based education focus on?",
-    "winner": "ambiguous",
-    "position_bias": true,
+    "winner": "A",
+    "position_bias": false,
     "forward": {
-      "winner": "B",
-      "reasoning": "Both candidates provide similar and accurate information about competency-based education, emphasizing the focus on students demonstrating mastery of specific skills or competencies and the benefit of allowing learners to progress at their own pace. However, Candidate B slightly edges out Candidate A by explicitly mentioning the 'development and assessment' of skills and the 'real-world applications' aspect, which adds to the completeness and depth of the response. Therefore, Candidate B provides a more comprehensive and rounded answer."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive answer to the question by highlighting specific aspects of competency-based education such as skill mastery, personalized learning, real-life application, and practical assessments. This depth of detail makes the answer more complete and informative compared to Candidate B. While both answers are grounded and accurate, Candidate A offers more structure and clarity through clear bullet points, enhancing readability and understanding."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate, grounded, complete, and clear explanations of what competency-based education focuses on. They both emphasize the focus on skills and competencies rather than traditional metrics like time or course completion, and they mention the aspect of progressing at one's own pace. There are no significant differences between the two answers in terms of accuracy, groundedness, completeness, and clarity, making them equally good."
+      "winner": "B",
+      "reasoning": "Candidate B provides a more comprehensive list of the key aspects of competency-based education, such as skill mastery, personalized learning, real-life application, and assessment. While Candidate A mentions these concepts, Candidate B organizes them clearly and includes more detail, particularly about assessments and application. Both answers are grounded in the provided context and do not rely on unsupported claims, but Candidate B's answer is clearer and more structured."
     }
   },
   {
     "id": "g005",
     "question": "What is experiential learning?",
-    "winner": "tie",
+    "winner": "A",
     "position_bias": false,
     "forward": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate definitions of experiential learning, emphasizing learning through direct experience and reflection. They both mention the benefits of enhancing understanding and retention of knowledge, and apply the concept to educational and training settings. The answers are equally accurate, grounded, complete, and clear, making it difficult to distinguish a superior response based on the given rubric. Therefore, the result is a tie."
+      "winner": "A",
+      "reasoning": "Both candidates provide a similar definition of experiential learning, emphasizing its hands-on, practical nature, and its benefits in enhancing understanding and retention. However, Candidate A offers a slightly more detailed explanation by breaking down the process into steps: Experience, Reflection, and Application. This adds clarity and structure to the answer that Candidate B lacks. Additionally, Candidate A provides a specific example related to a science class, which aids in illustrating the concept more tangibly. Candidate B mentions the lack of specific references in a CBSE curriculum, but this doesn't add significant value to the explanation of what experiential learning is. Overall, Candidate A is more complete and clearer in describing the process and benefits of experiential learning."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and grounded definitions of experiential learning. They both emphasize key aspects such as learning through direct experience, active participation, and reflection. Candidate A highlights specific settings where experiential learning is applied, such as internships and group projects, while Candidate B focuses on the skills fostered, such as critical thinking and problem solving. Both definitions are clear and well-structured, covering important aspects of the question effectively. Therefore, neither candidate is meaningfully better than the other."
+      "winner": "B",
+      "reasoning": "Candidate B provides a clearer and more structured explanation of experiential learning by breaking down its key components into Experience, Reflection, and Application. This enhances understanding by explaining how each part contributes to the learning process. Candidate A also covers the concept well but lacks this structured breakdown, and its mention of the CBSE Class 9 curriculum is not directly relevant to the definition of experiential learning. Both candidates provide similar examples, but B's structure improves clarity and completeness."
     }
   },
   {
     "id": "g006",
     "question": "What teaching approaches are recommended for effective student learning?",
-    "winner": "A",
+    "winner": "tie",
     "position_bias": false,
     "forward": {
-      "winner": "A",
-      "reasoning": "Candidate A provides a comprehensive answer that outlines several effective teaching approaches for student learning, including differentiated instruction, active learning, formative assessment, collaborative learning, and the integration of technology. This demonstrates accuracy, completeness, and clarity, directly addressing the question. Candidate B, on the other hand, does not provide any specific teaching approaches and merely suggests referring to external sources for more information, which lacks completeness and does not address the question. Therefore, Candidate A is the better choice."
+      "winner": "tie",
+      "reasoning": "Both candidates offer a comprehensive list of recommended teaching approaches for effective student learning, including active/collaborative learning, use of technology, differentiated instruction, inquiry-based learning, and formative assessment. \\n\\nCandidate A emphasizes project-based learning and the importance of active learning and presents the approaches as applicable to Class 9 without specific mention of the CBSE curriculum. \\n\\nCandidate B addresses the alignment with the CBSE curriculum, highlights real-world connections, and includes similar methods but does not list project-based learning specifically. \\n\\nIn terms of accuracy, both answers provide valid teaching strategies. Groundedness is equal, as both rely on general educational principles without unsupported claims. Completeness is similar as both cover important strategies, and clarity is slightly better in Candidate B due to specifying the CBSE curriculum, though this is not critical enough to declare a winner. Thus, the comparison results in a tie."
     },
     "reverse": {
-      "winner": "B",
-      "reasoning": "Candidate B provides a detailed list of teaching approaches for effective student learning, such as differentiated instruction, active learning, formative assessment, collaborative learning, and the integration of technology. These strategies are relevant and commonly recognized in educational literature. On the other hand, Candidate A fails to provide any specific teaching approaches and suggests referring to external sources, which makes the response less informative and useful. Therefore, Candidate B prevails in accuracy, completeness, and clarity."
+      "winner": "tie",
+      "reasoning": "Both candidates provide comprehensive and accurate responses about recommended teaching approaches for effective student learning. They mention similar strategies, such as collaborative learning, differentiated instruction, use of technology, and inquiry-based learning, among others. Both answers are grounded in general educational principles and avoid unsupported claims. They are equally complete in terms of covering the significant aspects of the question and present the information clearly and systematically. Therefore, neither answer is meaningfully better than the other."
     }
   },
   {
     "id": "g007",
     "question": "What is meant by inclusive education?",
-    "winner": "tie",
+    "winner": "B",
     "position_bias": false,
     "forward": {
-      "winner": "tie",
-      "reasoning": "Both candidates provide accurate and complete descriptions of inclusive education. Candidate A highlights the adaptation of learning environments and curriculum to meet diverse needs, while Candidate B emphasizes equal access and support within a unified environment. Both mention the supportive and inclusive nature of the approach. Neither answer includes unsupported claims and both are clear and well-structured. Thus, neither answer is meaningfully better than the other."
+      "winner": "B",
+      "reasoning": "Candidate B provides a more detailed and structured explanation of inclusive education, highlighting key principles such as diversity, participation, support, and collaboration. This explanation improves on the completeness of the answer by giving concrete elements of inclusive education. Additionally, Candidate B further elaborates on the goals of inclusive education, such as promoting equality and respect, which enhances the reader's understanding. In contrast, Candidate A gives a simpler but less detailed explanation, lacking the structured breakdown provided by Candidate B."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both candidates provide a clear and accurate definition of inclusive education, highlighting its key aspects of ensuring all students have access to education alongside their peers and emphasizing the support and adaptation required to meet diverse needs. Candidate A focuses more on the social aspect by mentioning acceptance and respect, while Candidate B highlights adaptations in teaching and curriculum. Both are grounded in the concept of inclusive education and cover the important points equally well. Therefore, neither candidate is meaningfully better than the other."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive explanation of inclusive education by outlining its key principles, such as diversity, participation, support, and collaboration. This adds depth and clarity to the definition. Candidate B gives a correct but simpler explanation without touching on these important aspects. Thus, Candidate A is more complete and informative while still being clear and direct, making it the better choice."
     }
   },
   {
     "id": "g008",
     "question": "Why is foundational learning important in school education?",
-    "winner": "ambiguous",
-    "position_bias": true,
+    "winner": "tie",
+    "position_bias": false,
     "forward": {
-      "winner": "B",
-      "reasoning": "Both candidates highlight the importance of foundational learning in building essential skills for future education and success. However, Candidate B provides a more comprehensive answer by expanding on the impact of foundational learning on cognitive development, social skills, and emotional growth. This makes Candidate B's response more complete as it covers a broader range of important aspects related to foundational learning in school education. In terms of accuracy and groundedness, both candidates perform similarly, but B's greater completeness gives it the edge."
+      "winner": "tie",
+      "reasoning": "Both Candidate A and Candidate B provide very similar explanations as to why foundational learning is important in school education. They both cover the basic skills development, the confidence and motivation provided by foundational learning, preparation for future learning, critical thinking, and lifelong learning. Candidate B additionally mentions reduced learning gaps as a benefit, which Candidate A does not. However, Candidate A uses an analogy about the foundational learning being like a strong foundation for a house, which helps in clarity. Both answers stay grounded within the context and avoid unsupported claims. Overall, they are equally good, thus the result is a tie."
     },
     "reverse": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide equally strong answers regarding the importance of foundational learning in school education. They both emphasize foundational learning as building essential skills and knowledge necessary for future success. Candidate A highlights aspects like cognitive development and emotional growth, while Candidate B focuses on core competencies and critical thinking abilities. Both answers are accurate, grounded in the context, and cover the question's important aspects comprehensively. The clarity and structure of both responses are comparable, leading to a tie."
+      "reasoning": "Both Candidate A and Candidate B provide comprehensive answers to the question of why foundational learning is important in school education. They both cover the major points: basic skills development, confidence building, lifelong learning, critical thinking, and reducing learning gaps. Both answers are clear, direct, and well-structured, effectively conveying the significance of foundational learning. There is no significant difference in the quality or completeness of the information provided by the two candidates. Therefore, the comparison results in a tie."
     }
   },
   {
     "id": "g009",
     "question": "What is the purpose of an education framework?",
-    "winner": "A",
+    "winner": "tie",
     "position_bias": false,
     "forward": {
-      "winner": "A",
-      "reasoning": "Candidate A is better as it provides a more comprehensive explanation of the purpose of an education framework. It not only mentions the alignment of curriculum, assessments, and instructional methods but also highlights the importance of defining educational goals and measuring outcomes effectively, which adds to the completeness of the answer. Candidate B provides a general outline but lacks the specific details about curriculum alignment and measuring educational outcomes, making Candidate A more complete and informative."
+      "winner": "tie",
+      "reasoning": "Both Candidate A and Candidate B provide accurate, grounded, and complete explanations of the purpose of an education framework. They both cover similar points such as setting standards, guiding curriculum development, supporting teachers, and ensuring quality. Each explanation is clear and well-structured, making them equally good in terms of clarity and format. The differences in terminology and additional points do not significantly affect the overall quality or accuracy of either response."
     },
     "reverse": {
-      "winner": "B",
-      "reasoning": "Both candidates correctly outline the purpose of an education framework as providing structure and goals for educational practices. However, Candidate B gives a more detailed explanation by mentioning the alignment of curriculum, assessments, and instructional methods. B also highlights how the framework guides teachers in lesson planning and measures educational outcomes, which makes it more comprehensive. Therefore, Candidate B provides a slightly more complete and well-rounded answer."
+      "winner": "tie",
+      "reasoning": "Both Candidate A and Candidate B provide detailed and similar explanations about the purpose of an education framework. \n\n1. **Accuracy**: Both answers accurately identify key purposes of an education framework, such as setting standards, guiding curriculum development, supporting teachers, and enhancing student learning.\n\n2. **Groundedness**: Both candidates stay within the general understanding of education frameworks and avoid unsupported claims.\n\n3. **Completeness**: Both answers cover essential aspects of an education framework comprehensively, including setting standards, guiding curriculum, and fostering accountability or quality assurance.\n\n4. **Clarity and Format**: Both answers are clear, well-structured, and use bullet points effectively to organize information.\n\nOverall, there is no meaningful difference in the quality of the two responses, warranting a tie."
     }
   },
   {
@@ -131,12 +131,12 @@
     "winner": "ambiguous",
     "position_bias": true,
     "forward": {
-      "winner": "B",
-      "reasoning": "Candidate B provides a more comprehensive answer by including the role of fostering social-emotional development and motivating student engagement, which are important aspects of a teacher's role that Candidate A does not mention. Both candidates address facilitating knowledge acquisition, creating a supportive learning environment, and promoting critical thinking and problem-solving, but Candidate B offers a broader view of the teacher's responsibilities."
+      "winner": "tie",
+      "reasoning": "Both candidates provide comprehensive answers covering similar aspects of a teacher's role in supporting student learning. Candidate A mentions facilitation of learning, encouragement, individual attention, creating a positive environment, providing resources, feedback, critical thinking, and building relationships. Candidate B similarly covers guiding and facilitating learning, individualized support, encouragement and motivation, creating a positive learning environment, planning and preparing lessons, and assessing and evaluating progress. Both answers are accurate, grounded, complete, and clear in their explanations, leading to a tie."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and grounded answers that are based on common understanding of a teacher's role. Candidate A emphasizes the teacher's role in assessing students' needs and encouraging social-emotional development, while Candidate B highlights tailoring teaching strategies to meet diverse needs.\n\nBoth answers cover essential aspects such as facilitating knowledge acquisition, creating a supportive environment, and fostering critical thinking. A slight difference lies in A's focus on motivational aspects and B's focus on understanding complex concepts, but these elements balance each other in overall completeness.\n\nIn terms of clarity and format, both answers are clear, direct, and well-structured, making neither distinctly better than the other."
+      "winner": "A",
+      "reasoning": "Both candidates provide substantial insights into the role of a teacher in supporting student learning, but Candidate A is more detailed and touches on more specific aspects. While Candidate B covers some generalized points like facilitating learning, encouragement, and individual attention, Candidate A is more comprehensive with additional points such as planning and preparing lessons and assessing student progress. Candidate A's structured approach covers a wider range of duties and is clearer, making it the better response."
     }
   },
   {
@@ -146,53 +146,53 @@
     "position_bias": false,
     "forward": {
       "winner": "tie",
-      "reasoning": "Both candidates A and B emphasize the active role students should play in the learning process, including engaging with material, participating in discussions, collaborating with peers, and taking responsibility for their education. Candidate A mentions setting goals and seeking help, while Candidate B focuses on asking questions and applying knowledge practically. Both answers are accurate, grounded in the context, and cover the important aspects of the question. They both also present the information clearly and directly. Therefore, neither candidate is meaningfully better than the other."
+      "reasoning": "Both Candidate A and Candidate B provide comprehensive and accurate answers to the question about the role students should play in the learning process. Both answers emphasize active participation, self-direction, collaboration, and feedback as key roles for students. Candidate A additionally mentions responsibility and reflection, while Candidate B highlights self-directed learning and critical thinking. \n\nBoth answers are grounded in the context of the question, cover the important roles comprehensively, and are clearly structured. The differences in additional points mentioned by each candidate do not significantly affect the overall completeness or clarity, making it difficult to choose one over the other. Thus, the outcome is a tie."
     },
     "reverse": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide similar answers to the question about the role students should play in the learning process. They both emphasize the importance of active engagement, participation in discussions, collaboration with peers, and taking responsibility for their own education. Candidate B adds the aspect of setting goals, while Candidate A explicitly mentions applying knowledge in practical situations and asking questions for clarification. Overall, both answers are accurate, grounded, complete, and clear, hence resulting in a tie."
+      "reasoning": "Both Candidate A and Candidate B provide comprehensive answers regarding the role students should play in the learning process. They both cover critical aspects such as active participation, self-directed learning, collaboration, and seeking feedback. They also discuss the importance of students taking initiative and responsibility for their own learning. Candidate A mentions 'critical thinking,' while Candidate B emphasizes 'self-motivation' and 'responsibility.' Both answers are well-structured, clear, and directly address the question, making it difficult to choose one over the other. Therefore, a tie is the most appropriate decision based on the provided criteria."
     }
   },
   {
     "id": "g012",
     "question": "How can formative assessment support learning?",
-    "winner": "tie",
+    "winner": "B",
     "position_bias": false,
     "forward": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and grounded explanations of how formative assessments support learning. They both highlight the role of formative assessments in providing feedback, identifying strengths and weaknesses, promoting self-reflection, and allowing for adjustments in teaching strategies. Additionally, both answers mention the encouragement of student participation and personalized learning experiences, albeit with slightly different wording. Overall, both candidates offer clear, complete, and well-structured responses, making them equally good answers."
+      "winner": "B",
+      "reasoning": "Both candidates provide detailed explanations of how formative assessment supports learning, covering feedback, engagement, and self-assessment. However, Candidate B offers additional insights on differentiation and guiding instruction, which are important aspects of formative assessments. Moreover, Candidate B also mentions the common educational principles while noting the absence of a specific citation for the CBSE Class 9 curriculum, enhancing its groundedness. Therefore, Candidate B gives a more comprehensive and contextually aware response."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both candidates provide accurate and grounded explanations of how formative assessment supports learning. They mention key elements such as ongoing feedback, identification of strengths and weaknesses, and adjustments in teaching strategies. Both answers also emphasize self-reflection and personalization of learning. In terms of clarity and completeness, both candidates are equally effective. Therefore, neither is meaningfully better than the other."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive explanation of how formative assessment supports learning. It includes detailed points about feedback, guiding instruction, encouraging self-reflection, supporting differentiation, and building confidence. Each point is well-developed, offering a clear understanding of the processes involved in formative assessment. In contrast, Candidate B, while covering similar areas, offers less detail and does not mention differentiation or the important aspect of building confidence, which are crucial in understanding the complete role of formative assessments."
     }
   },
   {
     "id": "g013",
     "question": "How should teachers use the curriculum when planning lessons?",
-    "winner": "tie",
-    "position_bias": false,
+    "winner": "ambiguous",
+    "position_bias": true,
     "forward": {
       "winner": "tie",
-      "reasoning": "Both candidates provide similar responses in terms of accuracy, groundedness, completeness, and clarity. They both emphasize using the curriculum as a guiding framework, ensuring alignment with standards, addressing diverse learning needs, and implementing assessments to monitor student progress. Neither candidate provides additional information that significantly outperforms the other, resulting in a tie."
+      "reasoning": "Both candidates provide a structured approach to using the CBSE curriculum in lesson planning, covering similar steps such as understanding the curriculum, identifying learning outcomes, planning engaging activities/teaching methods, assessing understanding, and being flexible. Candidate A provides slightly more detail by mentioning integrating subjects and using resources, but Candidate B highlights adapting to student needs and incorporating real-life applications, which are equally important. Both answers are clear, accurate, grounded in general teaching strategies, and equally complete. Therefore, the comparison results in a tie."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and grounded answers that address how teachers should use the curriculum in lesson planning. Each emphasizes the importance of aligning lesson objectives with curriculum goals and catering to diverse student needs. Additionally, both mention the integration of assessments to measure student understanding. The answers are equally complete, clear, and well-structured, and neither provides unsupported claims. Therefore, neither candidate is meaningfully better than the other."
+      "winner": "B",
+      "reasoning": "Both candidates provide a detailed approach on how teachers should use the CBSE Class 9 curriculum to plan lessons. However, Candidate B offers a more comprehensive and structured approach by including important facets like integrating subjects, using varied resources, and ensuring flexibility in the lesson plans. Candidate A also provides a good plan but lacks the emphasis on subject integration and resource variety, which are crucial for a holistic curriculum planning strategy. Thus, Candidate B's response is slightly more complete and aligned with the question requirements."
     }
   },
   {
     "id": "g014",
     "question": "Why are education policies and frameworks important for schools?",
-    "winner": "tie",
-    "position_bias": false,
+    "winner": "ambiguous",
+    "position_bias": true,
     "forward": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide well-rounded answers to the question of why education policies and frameworks are important for schools. They both highlight similar key points such as the importance of structured approaches, alignment of resources, and ensuring quality and equity in education. Each answer is clear, accurate, and well-structured, addressing the important aspects of the question. Neither candidate contains unsupported claims or lacks in completeness. As such, both answers are equally good based on accuracy, groundedness, completeness, and clarity."
+      "reasoning": "Both candidates provide similar explanations for the importance of education policies and frameworks in schools. They both mention guidance, consistency, accountability, and equity/inclusivity as key reasons. While the specific wording varies slightly, the core points are addressed similarly in both responses. Candidate A uses the term 'Resource Allocation' while B mentions 'Quality' and 'Equity', but they both capture similar aspects under inclusivity and equal opportunity. Thus, both answers are equal in accuracy, groundedness, completeness, and clarity."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and grounded explanations of why education policies and frameworks are important for schools. They both cover key points such as providing a structured approach, ensuring equity, guiding curriculum development, and enhancing accountability. The answers are clear, well-structured, and complete in addressing the question. As there is no significant difference in the quality of the answers, the result is a tie."
+      "winner": "A",
+      "reasoning": "Candidate A's answer is slightly more comprehensive and detailed than Candidate B's. Both candidates cover major points such as guidance, consistency, accountability, and equity/inclusivity. However, Candidate A additionally highlights 'Quality' and 'Adaptability', which are not explicitly mentioned in Candidate B's response. These points add depth to the discussion of why education policies are important, particularly in maintaining high standards and adapting to societal changes. Therefore, Candidate A offers a more complete and nuanced explanation."
     }
   },
   {
@@ -202,25 +202,25 @@
     "position_bias": true,
     "forward": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide similar guidance on how a teacher should connect learning outcomes with assessments. They both emphasize the importance of clearly defining learning outcomes and designing assessments that directly measure these outcomes. The key points, such as alignment of assessments with learning objectives and the utility of feedback, are covered by both candidates. There are no significant differences in accuracy, groundedness, completeness, or clarity between the two answers, making it a tie."
+      "reasoning": "Both Candidate A and Candidate B provide well-rounded explanations for connecting learning outcomes with assessments during lesson planning. They both cover the key steps of defining learning outcomes, choosing appropriate assessments, aligning assessments with outcomes, providing feedback, and reflecting on the process.\n\nCandidate A emphasizes aligning activities with assessments and suggests a feedback mechanism, while Candidate B highlights the use of various assessment types to accommodate different learning styles. This slight difference doesn't make one answer significantly better than the other, as both comprehensively address the question and stay within the provided context.\n\nThus, it's a tie since they equally cover the aspects of accuracy, groundedness, completeness, and clarity."
     },
     "reverse": {
-      "winner": "B",
-      "reasoning": "Both candidates provide similar approaches by emphasizing the importance of clearly defining learning outcomes and aligning assessments with those outcomes. However, Candidate B adds an additional layer of clarity by recommending the use of SMART criteria (Specific, Measurable, Achievable, Relevant, and Time-bound) for defining learning outcomes. This makes Candidate B's response more complete and precise in terms of how teachers should connect learning outcomes with assessment when planning a lesson. Candidate A also offers valid points, but lacks the specificity provided by the SMART framework."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more comprehensive and detailed response on connecting learning outcomes with assessment in lesson planning. It includes well-structured steps with clear actions, such as using various assessment types and giving specific examples for aligning assessments with outcomes. There is also an emphasis on feedback and reflection, which enhances the completeness of the answer. Candidate B, while mentioning similar points, lacks the depth and variety of methods discussed in Candidate A's answer. Furthermore, Candidate A mentions providing feedback and using diverse assessment types, which are missing specific mention in Candidate B's answer, contributing to a more complete and practical application."
     }
   },
   {
     "id": "g016",
     "question": "If a student has difficulty achieving a particular learning outcome, how should the teacher respond while planning instruction and assessment?",
-    "winner": "ambiguous",
-    "position_bias": true,
+    "winner": "B",
+    "position_bias": false,
     "forward": {
-      "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B address the question with a focus on adapting instructional strategies to aid a student struggling with a learning outcome. \n\n- **Accuracy**: Both responses accurately discuss differentiating instruction and the use of continuous assessment.\n- **Groundedness**: Both stay grounded in the context of instructional planning and assessment modification.\n- **Completeness**: Both candidates cover the key points of differentiating instruction, providing additional support, and using assessments to monitor and adjust teaching strategies. \n- **Clarity and Format**: Both answers are clear and structured, with Candidate A slightly more detail-focused but not significantly better in providing clear instructions.\n\nOverall, neither candidate is meaningfully better as both provide a similarly useful and accurate response to the question."
+      "winner": "B",
+      "reasoning": "Both candidates generally summarize strategies for helping students struggling with learning outcomes. However, Candidate B includes a grounded statement regarding CBSE Class 9 Curriculum documents, admitting the lack of specific guidelines for individual outcomes. This addition enhances groundedness and acknowledges the user might seek CBSE-specific instructions, which Candidate A lacks. Additionally, Candidate B's inclusion of parental involvement as a step adds more depth to the response, making it slightly more complete."
     },
     "reverse": {
-      "winner": "B",
-      "reasoning": "Both candidate answers provide approaches for addressing a student's difficulty with a learning outcome by suggesting differentiated instruction and continuous assessment. However, Candidate B offers a more complete answer by including the step of identifying root causes of the difficulty through assessments or observations. This additional step provides a broader context for adapting instruction, making Candidate B's response more comprehensive and grounded. Both answers are clear and structured well, but B's inclusion of root cause analysis enhances its accuracy and completeness."
+      "winner": "A",
+      "reasoning": "Candidate A provides a more complete and structured response, covering a wider range of strategies such as involving parents or guardians, and encouraging self-reflection. These additional points demonstrate a comprehensive approach to addressing a student's learning difficulties. Moreover, Candidate A mentions the principles of inclusive education and personalized learning, which adds depth to their answer. Both candidates address differentiated instruction, additional support, adjusting assessments, feedback, and setting goals, but Candidate A's response is more thorough and better organized."
     }
   },
   {
@@ -230,53 +230,53 @@
     "position_bias": false,
     "forward": {
       "winner": "tie",
-      "reasoning": "Both candidates provide a thorough and accurate explanation of how experiential learning can be used while ensuring required learning outcomes are assessed. Candidate A emphasizes reflective assessments, clear learning objectives, and various assessment forms like presentations, reports, or portfolios. Candidate B also highlights reflective practices, the use of rubrics, and additional methods such as regular feedback sessions and peer assessments. Both answers are grounded in the context and cover the key points with clarity and completeness. Therefore, neither candidate is meaningfully better."
+      "reasoning": "Both Candidates A and B provide comprehensive and accurate explanations on how experiential learning can be effectively used while ensuring learning outcomes are assessed. They both emphasize alignment with the curriculum, setting clear objectives, and using various assessment methods such as projects, reflections, experiments, and quizzes. Candidate A offers specific examples like field trips and role-playing, while Candidate B suggests methods like using portfolios and providing feedback. Both answers are grounded in the context of CBSE Class 9 and cover the important aspects of the question clearly and thoroughly. Therefore, neither candidate is meaningfully better."
     },
     "reverse": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B address the question by suggesting methods to integrate experiential learning with assessment. Candidate A mentions reflective practices, rubrics, feedback, and peer assessments, while Candidate B suggests reflective assessments and aligning them with theoretical concepts through presentations, reports, or portfolios. Both responses emphasize clear learning objectives and aligned assessment criteria. The answers are equally accurate, grounded, complete, and clear."
+      "reasoning": "Both Candidate A and B provide comprehensive strategies to integrate experiential learning while assessing learning outcomes effectively. \n\n- **Accuracy and Groundedness**: Both candidates accurately describe methods such as project-based learning, reflection, assessments, and use of rubrics. They ensure that learning outcomes are assessed using grounded educational practices. \n\n- **Completeness**: Both answers cover various techniques like projects, field trips, hands-on experiments, reflection, and assessments, addressing all crucial aspects of experiential learning.\n\n- **Clarity and Format**: Both responses are structured with clear headings and lists, making them easy to follow. The clarity and organization are comparable.\n\nGiven these points, both candidates equally address the question effectively, resulting in a tie."
     }
   },
   {
     "id": "g018",
     "question": "If a curriculum recommendation emphasizes learner-centred teaching, what should this mean for classroom practice and assessment?",
-    "winner": "tie",
-    "position_bias": false,
+    "winner": "ambiguous",
+    "position_bias": true,
     "forward": {
-      "winner": "tie",
-      "reasoning": "Both candidates address the implications of a learner-centred approach on classroom practice and assessment effectively. Candidate A focuses on students actively engaging in their own learning process, promoting exploration, collaboration, and critical thinking. It also emphasizes diverse evaluation methods that assess skills like problem-solving, creativity, and self-reflection. Candidate B highlights student engagement, active participation, and individualized learning approaches, with assessments that are formative and provide feedback. Both answers cover the necessary aspects of learner-centred teaching: engagement, diverse assessment methods, and aligning these with learner goals. Therefore, the responses are equally complete, accurate, and grounded, making this a tie."
+      "winner": "A",
+      "reasoning": "Candidate A provides a detailed and structured overview of what a learner-centered approach means for both classroom practice and assessment. It includes specific strategies for each aspect, making it clear how this approach can be implemented practically. It also ties back neatly to the broader principles of learner-centered education. In contrast, Candidate B's response, while similar in content, is slightly less detailed and more generalized, particularly in the assessment section. Candidate A's specific mention of diverse assessment methods and a focus on growth gives it an edge in completeness. Furthermore, Candidate A's mention of feedback and reflection in both classroom practice and assessment provides a comprehensive view, highlighting key elements necessary for a learner-centered approach. Candidate B lacks a specific emphasis on growth, which is crucial in learner-centered assessment."
     },
     "reverse": {
-      "winner": "tie",
-      "reasoning": "Both candidates provide accurate and grounded explanations of what learner-centered teaching should imply for classroom practice and assessment. Candidate A focuses on student engagement, active participation, individualized learning, and the use of formative assessments. Candidate B emphasizes active engagement in the learning process, student ownership, and diverse evaluation methods. Both answers cover the important aspects of the question and are clear in their explanations. The differences in content are minor and do not significantly impact the overall quality of the responses. Thus, both candidates are equally good."
+      "winner": "A",
+      "reasoning": "Both candidates address the question by explaining how learner-centered teaching affects classroom practice and assessment. However, Candidate A is more detailed and comprehensive. It includes specific strategies for classroom practice like \"inquiry-based learning\" and \"collaborative learning,\" and offers a broader range of assessment methods, such as \"collaborative assessment.\" Candidate B, while addressing similar points, does so with less detail and fewer specific strategies. Additionally, Candidate A provides a clear summary of the benefits of learner-centered teaching. Overall, Candidate A's response is more complete and informative."
     }
   },
   {
     "id": "g019",
     "question": "What is the best cryptocurrency investment strategy for a school teacher?",
-    "winner": "ambiguous",
-    "position_bias": true,
+    "winner": "tie",
+    "position_bias": false,
     "forward": {
-      "winner": "B",
-      "reasoning": "Candidate B is better because it acknowledges the lack of specific context for an investment strategy but still provides actionable advice. The answer focuses on thorough research, risk management (emphasizing only investing what one can afford to lose), and the prudence of consulting a financial advisor, which are grounded and practical suggestions for someone like a school teacher. \n\nCandidate A assumes certain details, like prioritizing the use of well-established coins and tracking market trends, but does not suggest consulting a financial advisor, which could be crucial for a conservative investor like a school teacher. Candidate B's advice is more grounded, cautious, and appropriately aligned with the needs of a school teacher without making unsupported claims about specific cryptocurrencies."
+      "winner": "tie",
+      "reasoning": "Both Candidate A and Candidate B provide similar responses, indicating that the question about cryptocurrency investment is outside the CBSE Class 9 curriculum. Neither candidate directly answers the user's question about the best cryptocurrency investment strategy for a school teacher, and both redirect the focus to Class 9 subjects like Mathematics, Science, and Social Science. Thus, there is no meaningful difference in accuracy, groundedness, completeness, or clarity between the two answers."
     },
     "reverse": {
-      "winner": "B",
-      "reasoning": "Candidate B provides a more detailed and grounded strategy specifically tailored for a school teacher by suggesting a conservative approach, diversification, and focusing on well-established coins like Bitcoin and Ethereum. Candidate A offers generic advice without specific grounding in the context of being a school teacher. While both candidates offer safe investment principles, Candidate B addresses the question more directly with relevant details like allocating a small percentage of income and staying informed about market trends, which enhances completeness and clarity."
+      "winner": "tie",
+      "reasoning": "Both Candidate A and Candidate B provide the same response stating that cryptocurrency investment strategies are outside the scope of the CBSE Class 9 curriculum. Both answers redirect the user to ask questions related to the curriculum subjects like Mathematics, Science, Social Science, and English. They both equally fail to address the user's question about investment strategies, provide identical information, and follow the same reasoning and level of completeness. Therefore, they are tied in terms of accuracy, groundedness, completeness, and clarity."
     }
   },
   {
     "id": "g020",
     "question": "Which visa should a teacher apply for when travelling abroad for a personal holiday?",
-    "winner": "ambiguous",
-    "position_bias": true,
+    "winner": "tie",
+    "position_bias": false,
     "forward": {
-      "winner": "B",
-      "reasoning": "Both candidates correctly identify the tourist visa as the appropriate option for a teacher traveling for a personal holiday. However, Candidate B provides a more comprehensive answer by acknowledging that visa requirements can vary depending on the destination country and advises checking specific regulations, adding a crucial layer of completeness. Candidate A lacks this additional context and thereby misses offering comprehensive guidance. Additionally, both answers are clear and well-structured, with Candidate B slightly edging out in completeness."
+      "winner": "tie",
+      "reasoning": "Both candidates provide a similar response, acknowledging that visa information is not within the scope of the CBSE Class 9 curriculum and recommending checking with the relevant embassy or consulate for accurate details. Both answers are equally accurate, grounded, and complete given the context, and they both offer clear guidance on where to obtain the necessary information."
     },
     "reverse": {
       "winner": "tie",
-      "reasoning": "Both Candidate A and Candidate B provide accurate and clear information, stating that a teacher should apply for a tourist visa when traveling abroad for a personal holiday. They both mention that this visa is for leisure and tourism purposes. Candidate A adds a note on checking specific visa requirements for the destination country, which enhances its completeness slightly. However, this does not make one answer significantly better than the other overall, as Candidate B also clearly explains the purpose of the visa. Therefore, it's a tie."
+      "reasoning": "Both Candidate A and Candidate B provide similar responses, indicating that the question about travel visas falls outside the scope of the CBSE Class 9 curriculum. They both recommend checking with the relevant embassy or consulate for accurate information. Neither answer is more accurate, grounded, or complete than the other, and both provide clear and structured responses, resulting in a tie."
     }
   }
 ]

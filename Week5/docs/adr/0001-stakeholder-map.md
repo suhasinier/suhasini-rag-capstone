@@ -1,48 +1,51 @@
-# Stakeholder Map
+# Stakeholder Map — CBSE Class 9 Curriculum Assistant
 
 ## 1. Primary User
 
-Who exactly is the primary user?
+**Meena — CBSE Class 9 Subject Teacher**
 
-Describe the role and the context in which the user will use the AI system.
-
-> The primary user is a CBSE school teacher who needs to quickly find and understand information from CBSE/NCERT curriculum, assessment, learning-outcome, and education-framework documents while planning lessons and assessments. The AI assistant provides concise, document-grounded answers with source references where possible, reducing the need to search through multiple education documents manually.
+Meena teaches Class 9 and regularly refers to official CBSE curriculum documents while planning lessons, checking prescribed topics and learning outcomes, and preparing assessments. She needs to find specific information across multiple curriculum PDFs quickly. The assistant should provide concise, document-grounded answers with relevant source references.
 
 ## 2. Secondary Stakeholders
 
-Who else has a stake in this system?
+**Arjun — CBSE Class 9 Student (Direct Secondary User)**
 
-Include:
-- Decision makers / sponsors
-- At least one gatekeeper such as Security, Compliance, or Legal
-- At least one role whose existing work will be augmented by the system
+Arjun directly asks questions about prescribed Class 9 topics and curriculum requirements. He needs clear explanations suitable for his learning level, supported by the available CBSE documents.
 
-> Secondary stakeholders include school academic leadership or a curriculum coordinator who sponsors and evaluates the usefulness of the system; the school IT, data-privacy, or administration team who act as gatekeepers for appropriate system access and handling of education documents; subject teachers and curriculum/content staff whose existing work of searching, interpreting, and organizing curriculum information is augmented by the assistant; and learners/students who may also benefit from faster access to curriculum and assessment information.
+**Kavitha — Academic Coordinator (Decision Maker / Sponsor)**
+
+Kavitha oversees academic planning and evaluates whether the assistant improves access to curriculum information for teachers and students. She is interested in its usefulness, reliability, and alignment with CBSE requirements.
+
+**Ramesh — Assessment Coordinator (Augmented Role)**
+
+Ramesh supports teachers with assessment planning and curriculum alignment. The assistant helps him locate relevant topics and learning outcomes, while he retains responsibility for reviewing assessment decisions.
+
+**Priya — School IT / Data-Privacy Coordinator (Gatekeeper)**
+
+Priya reviews access, document handling, and data privacy before wider school deployment. She is particularly concerned about responsible use when students access the assistant directly.
 
 ## 3. Before-AI Workflow
 
-How is the problem solved today without AI?
+Teachers and students currently need to search CBSE websites, open curriculum PDFs, locate relevant subject sections, and read the surrounding content to understand specific requirements. When information is spread across multiple documents, they must repeat this process.
 
-Describe the current process concretely, including the approximate time or effort involved.
-
-> A teacher currently searches CBSE and NCERT websites, curriculum documents, PDFs, circulars, and assessment guidelines manually to answer curriculum-related questions. Finding the relevant document or section can take approximately 5–10 minutes per question, and another few minutes may be needed to read and interpret the relevant information. For a teacher handling several such questions during lesson planning or assessment preparation, this can amount to approximately 1–2 hours per week spent searching and interpreting information across documents.
+The earlier draft estimated approximately 5–10 minutes to locate information for one question, excluding additional reading and interpretation time. This is a working estimate, not a measured baseline, and needs validation with actual users.
 
 ## 4. Desired After-State
 
-What should change after the AI system is introduced?
+Teachers and students should be able to ask natural-language questions and receive useful answers based on the CBSE Class 9 documents available in the assistant's corpus.
 
-Describe the desired workflow and the value it should create for the primary user and stakeholders.
+Teachers can use it to check syllabus coverage, prescribed topics, and learning outcomes while planning lessons and assessments. Students can directly ask questions to clarify curriculum topics and understand relevant information.
 
-> The teacher can ask a natural-language question and receive a concise answer grounded in the relevant CBSE/NCERT documents, with source references where possible. Instead of manually searching multiple documents and interpreting information from different sections, the teacher can use the assistant as a first point of access and spend more time on lesson planning and assessment preparation. When sufficient supporting information is not available, the system should indicate uncertainty rather than invent an answer, supporting more reliable use of the information.
+Answers should include supporting document references wherever possible. If the corpus does not contain sufficient information, the assistant should communicate this clearly rather than inventing an answer. It supports users but does not replace teachers' academic judgement.
 
 ## 5. Top 3 Sponsor Metrics
 
-What three measurable metrics will the sponsor use to judge whether the system is successful?
+The following are proposed evaluation targets, not achieved results.
 
-1. **Time to answer:** Reduce the average time required for a teacher to find and understand the information needed for a curriculum-related question, with a target of reducing the current ~5–10 minutes of document searching per question.
+1. **Retrieval Hit Rate@5 — Target: ≥85%.** Percentage of answerable questions for which at least one relevant document chunk appears among the top five retrieved chunks. Measures retrieval effectiveness.
 
-2. **Grounded answer quality:** Measure the percentage of evaluated answers that are accurate, grounded in the relevant CBSE/NCERT documents, and appropriately indicate uncertainty when sufficient evidence is unavailable.
+2. **Answer Groundedness — Target: ≥90%.** Percentage of evaluated answers whose factual claims are supported by retrieved CBSE document passages. Measures faithfulness to the source material.
 
-3. **Teacher adoption:** Measure the number and percentage of target teachers who actively use the assistant for curriculum, learning-outcome, or assessment-related questions on a regular basis.
+3. **Answer Correctness — Target: ≥85%.** Percentage of answerable golden-set questions receiving answers that meet the human-reviewed expected answers. Measures final answer quality.
 
-> Each metric should have a clear way to be measured.
+All three metrics will be evaluated using a reviewed golden set containing questions and supporting evidence. The targets will be compared against the initial evaluation baseline.

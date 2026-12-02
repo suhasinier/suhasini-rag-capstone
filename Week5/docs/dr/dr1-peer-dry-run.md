@@ -1,51 +1,117 @@
-# DR #1 Peer Dry-Run Notes
+# DR #1 Peer Dry-Run Record
 
-- **Date:** 2026-10-06
-- **Type:** Simulated peer dry-run
-- **Reason:** A cohort peer was not available, so the DR #1 questions were simulated before the actual Design Review.
+**Project:** CBSE Class 9 Curriculum Assistant  
+**Review:** Design Review #1 — Peer Dry-Run  
+**Purpose:** Review project framing, implementation evidence, evaluation results and readiness for the design review.
 
-## 1. Presentation
+## 1. Project Presentation
 
-Presented the M1 capstone summary covering:
+The project aims to develop a CBSE Class 9 Curriculum Assistant for teachers and students.
 
-- The target user: CBSE school teachers.
-- The problem: manually searching CBSE/NCERT documents for curriculum, assessment, and learning-outcome information.
-- The proposed solution: an AI-powered education and curriculum assistant.
-- The W5 evaluation approach: LLM-as-judge, pairwise comparison, and Critic-Creator.
-- The M1 evaluation baseline and current limitations.
+The assistant is intended to help users understand curriculum information using the selected CBSE curriculum documents. It should provide clear explanations, remain within the available document scope and avoid inventing information.
 
-## 2. Simulated Reviewer Questions
+The stakeholder map identifies teachers as primary users and students as direct secondary users. It also identifies the academic coordinator, assessment coordinator and school IT/data-privacy coordinator as additional stakeholders.
 
-### Q1. Why did you choose gpt-4o-mini instead of gpt-4o?
+The Week 5 work established an initial evaluation baseline using a 20-question Golden Set:
 
-**Answer:**
+- Average accuracy: 3.35/4
+- Average groundedness: 3.30/4
+- Average format: 3.70/4
+- Accuracy score distribution: 10 questions scored 4, 8 scored 3, 1 scored 2 and 1 scored 1.
 
-We compared both models in Week 4. The answers were broadly similar, but gpt-4o-mini was significantly cheaper — approximately $0.000765 for 10 questions compared with $0.015108 for gpt-4o. Therefore, I chose gpt-4o-mini as the default because it provides a better cost-quality balance. For harder cases where the smaller model may not be sufficient, gpt-4o can still be considered.
+The pairwise prompt experiment produced 2 V1 wins, 3 V2 wins, 7 ties and 8 ambiguous outcomes. The position-bias rate was 40%. Therefore, the experiment did not establish that either prompt was reliably better.
 
-**Assessment:** Answered cleanly.
+Critic-Creator experiments were conducted on selected questions. Both recorded runs converged in the first round.
 
-### Q2. Your evaluation baseline has an average accuracy of 3.50/4.00. Does that mean the system is ready for production?
+## 2. `/ask` Demonstration
 
-**Answer:**
+The planned demonstration is to submit a curriculum-related question through the existing `/ask` endpoint and show the returned answer.
 
-No. The 3.50/4.00 score is an M1 baseline, not evidence that the system is production-ready. Most questions performed reasonably well, but some harder and edge questions, particularly g019 and g020, scored much lower. The purpose of the later RAG work is to improve these results, especially groundedness and accuracy, and measure the improvement against the same golden set.
+The Week 4 API health check was previously successful, and the Week 4 API contract was verified during the Week 5 evaluation setup.
 
-**Assessment:** Answered cleanly.
+The live demonstration should show the submitted question, generated answer and available response fields. The demonstration should also explain how the assistant handles questions outside the CBSE Class 9 curriculum scope.
 
-### Q3. Your pairwise experiment did not show a clear winner. Why didn't you simply choose Prompt V1 or V2?
+## 3. Reviewer Questions and Responses
 
-**Answer:**
+### Question 1: How will you ensure that answers are supported by the CBSE documents?
 
-I did not want to make a decision from weak evidence. V1 had 2 wins, V2 had 0 wins, but there were also 10 ties and 8 ambiguous cases, with a 40% position-bias indicator. Therefore, the experiment is inconclusive rather than strong evidence that V1 is better. A better-controlled comparison with more evidence would be needed before locking the prompt decision.
+**Response:**
 
-**Assessment:** Answered cleanly.
+The intended system will retrieve relevant information from the selected CBSE documents and use that information to generate answers. Source references should be provided when available.
 
-## 3. Dry-Run Outcome
+The current Week 5 evaluation provides an initial answer-quality baseline, but it does not yet establish retrieval quality or citation correctness. These need to be tested against the actual CBSE corpus in the next development phase.
 
-All three simulated questions could be answered using the evidence from the W4 and W5 work.
+**Action to address the concern:**
 
-No new unresolved question was identified during this simulated dry-run, so no additional change was made to ADR Section 9.
+Measure Retrieval Hit Rate@5 and source-citation correctness during the retrieval evaluation phase.
 
-## 4. Follow-up
+### Question 2: Your pairwise experiment has a 40% position-bias rate. How can you decide which prompt is better?
 
-The actual DR #1 session should be treated as the formal peer/reviewer discussion. Any genuinely unresolved questions or decisions raised during that session should be added to the ADR's Open Questions or Change Log as appropriate.
+**Response:**
+
+The current experiment does not justify selecting V2 as the better prompt. Although V2 won three comparisons and V1 won two, eight comparisons were ambiguous and the position-bias rate was high.
+
+The decision is to retain the result as inconclusive and improve the experiment before locking a production prompt.
+
+**Action to address the concern:**
+
+Conduct a more reliable prompt comparison before choosing the final prompt.
+
+### Question 3: How will you ensure that the assistant is useful to both teachers and students?
+
+**Response:**
+
+The stakeholder map identifies teachers as primary users and students as direct secondary users. Both groups should be able to ask questions directly.
+
+Teachers may need curriculum interpretation and lesson-planning support, while students may need simpler explanations of curriculum topics. Separate teacher-oriented and student-oriented test questions should be included in future evaluation.
+
+**Action to address the concern:**
+
+Expand the Golden Set to include questions representing both teacher and student use cases, and evaluate their performance separately.
+
+## 4. Reviewer Feedback
+
+### Strengths
+
+- The educational use case and user groups are clearly identified.
+- The project has a documented stakeholder map and measurable proposed KPIs.
+- The Week 5 evaluation includes a Golden Set, quantitative scores and manual inspection.
+- Inconclusive results are recorded honestly instead of being presented as successful improvements.
+- The Critic-Creator experiment provides an initial test of iterative answer improvement.
+
+### Risks and Concerns
+
+- Retrieval quality and source-citation correctness are not yet established.
+- The Golden Set needs broader coverage of actual CBSE Class 9 subject content.
+- The pairwise experiment is inconclusive because of high position bias.
+- Teacher and student needs require separate evaluation.
+
+### Recommendation
+
+**Ready to proceed with minor changes.**
+
+Continue development while prioritising retrieval grounding, source citations, subject-specific evaluation and separate teacher/student test cases.
+
+## 5. Questions Requiring Further Investigation
+
+1. What is the measured retrieval hit rate on the selected CBSE corpus?
+2. How reliably can the assistant cite the exact source document and section?
+3. Does the assistant provide appropriately different explanations for teachers and students?
+
+These questions remain open for the next development phase.
+
+## 6. Reflection
+
+The review helped identify gaps that are not visible from aggregate evaluation scores alone. In particular, the current Week 5 experiments assess answer and prompt behaviour but do not establish retrieval performance against the actual CBSE corpus.
+
+The pairwise comparison also demonstrates why an inconclusive result should not be presented as evidence that a new prompt is better.
+
+The next development phase should focus on validating document retrieval, grounding and source citations, while expanding subject-specific and user-group-specific evaluation.
+
+## 7. Follow-up Actions
+
+- Establish retrieval evaluation against the selected CBSE corpus.
+- Validate source references and citation correctness.
+- Expand subject-specific Golden Set coverage.
+- Include separate teacher and student evaluation questions.
+- Revisit prompt selection after obtaining more reliable comparison results.

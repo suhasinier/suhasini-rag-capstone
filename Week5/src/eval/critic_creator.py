@@ -1,3 +1,4 @@
+
 """
 Week 5 — Critic-Creator loop.
 
@@ -20,9 +21,11 @@ from openai import OpenAI
 from .judge import JudgeScore, judge_one
 
 
-CREATOR_SYSTEM_PROMPT = """You are an Enterprise Knowledge Assistant.
+CREATOR_SYSTEM_PROMPT = """You are a CBSE Class 9 Curriculum Assistant.
 
-Answer the user's question accurately and clearly.
+Help teachers and students understand the CBSE Class 9 curriculum clearly and accurately.
+
+Answer the user's question in simple, student-friendly language.
 
 Rules:
 1. Use the ideal answer as the target for correctness.
@@ -30,11 +33,14 @@ Rules:
 3. Answer directly and clearly.
 4. Keep the answer concise and useful.
 5. When revising an answer, address the critic's valid feedback.
+6. If a question is outside the CBSE Class 9 curriculum or you do not know the answer, say so clearly.
 """
 
 
 CRITIC_SYSTEM_PROMPT = """You are a strict but constructive critic
-evaluating an Enterprise Knowledge Assistant answer.
+evaluating a CBSE Class 9 Curriculum Assistant answer.
+
+The assistant supports both teachers and students.
 
 Review the candidate answer against the question and ideal answer.
 
@@ -42,6 +48,7 @@ Identify concrete problems that affect:
 - accuracy
 - groundedness
 - format or clarity
+- suitability for the intended audience
 
 Do not complain about harmless wording differences.
 Focus on problems that should actually be fixed.
@@ -84,7 +91,6 @@ Critic feedback:
 Revise the previous answer to address the critic's valid feedback.
 Return only the improved answer.
 """
-
     else:
         user_content += """
 

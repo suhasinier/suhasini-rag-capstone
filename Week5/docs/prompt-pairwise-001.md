@@ -1,126 +1,91 @@
-# Prompt Pairwise Comparison — Run 001
+# Week 5 — Pairwise Prompt Comparison
 
-## 1. Experiment
+## 1. What Changed
 
-This experiment compares two versions of the Enterprise Knowledge Assistant system prompt.
+This experiment compared two system prompts for the CBSE Class 9 Curriculum Assistant, intended for both teachers and students.
 
-### Prompt V1
+**Prompt V1 — Baseline**
 
 V1 instructs the assistant to:
+- Help teachers and students understand the CBSE Class 9 curriculum.
+- Use simple, student-friendly language.
+- Keep explanations relevant and appropriate for Class 9.
+- Clearly acknowledge questions outside the curriculum or answers it does not know.
+- Avoid inventing facts.
 
-- answer using only the retrieved context
-- clearly state when the answer is not available in the context
+**Prompt V2 — Citation instruction added**
 
-### Prompt V2
+V2 retains all V1 instructions and adds one specific requirement:
 
-V2 contains all V1 instructions and additionally requires:
+When answering, cite the source document and section number when that information is available. Never invent a source or section number. If no source reference is available, clearly state that no source citation is available.
 
-- citation of the source section number when the answer comes from a specific policy document
-- listing multiple source sections when applicable
-- stating "(no citation available)" when no citation is available
+**Single change:** V2 adds a source-citation instruction. All other prompt instructions remain unchanged.
 
-The experiment was designed as a single-change prompt comparison: V2 adds a citation requirement to V1.
+## 2. Aggregate Results
 
----
+The comparison used 20 questions from `data/golden_set.jsonl`.
 
-## 2. Evaluation Setup
-
-- Golden set: `data/golden_set.jsonl`
-- Number of questions: 20
-- Candidate answers V1: `data/pairwise-v1-answers.json`
-- Candidate answers V2: `data/pairwise-v2-answers.json`
+- Candidate model: `gpt-4o-mini`
 - Judge model: `gpt-4o`
-- Pairwise results: `data/pairwise-001-results.json`
-
-Each pair was evaluated twice:
-
-1. V1 presented as Candidate A and V2 as Candidate B.
-2. V2 presented as Candidate A and V1 as Candidate B.
-
-This position flip was used to detect position-sensitive judge decisions.
-
----
-
-## 3. Aggregate Results
+- Results file: `data/pairwise-001-results.json`
+- Total questions compared: 20
 
 | Result | Count |
 |---|---:|
 | V1 wins | 2 |
-| V2 wins | 0 |
-| Ties | 10 |
+| V2 wins | 3 |
+| Ties | 7 |
 | Ambiguous | 8 |
-| Position-bias cases | 8 / 20 |
-| Position-bias rate | 40.0% |
+| Position-bias rate | 40% |
 
-The position-bias rate of 40.0% is substantially higher than the healthy threshold specified for this experiment.
+The position-bias rate is 8 out of 20, or 40%.
 
----
+The Lab Guide identifies a rate below 15% as healthy and recommends investigation when it exceeds 25%. Therefore, this experiment has a significant position-bias concern. The small difference between V1 and V2 wins is not sufficient to establish that V2 is better.
 
-## 4. V1 Wins
+## 3. Findings
 
-### g006 — Teaching approaches
+### Cases where V2 performed better
 
-V1 was consistently preferred in both positions.
+**g007 — Inclusive education**
 
-The judge found V1 more comprehensive because it provided specific teaching approaches, including differentiated instruction, active learning, formative assessment, collaborative learning, and technology integration.
+V2 provides a more organized explanation by identifying diversity, participation, support and collaboration. However, some specific examples, such as resource teachers and specialist involvement, are not accompanied by CBSE source references.
 
-When the candidate positions were reversed, the judge again preferred V1.
+**g012 — Formative assessment**
 
-### g009 — Purpose of an education framework
+V2 explains how assessment results can help teachers adjust future lessons and provide differentiated instruction. These additions make the answer useful for teachers planning classroom activities.
 
-V1 was also consistently preferred in both positions.
+**g016 — Supporting a student who struggles**
 
-The judge considered V1 more comprehensive because it addressed curriculum alignment, assessment, instructional methods, educational goals, measuring outcomes, and lesson planning.
+V2 includes parent or guardian involvement and clearly states that the CBSE Class 9 curriculum documents do not provide detailed procedures for individual learning outcomes. This is a useful example of acknowledging the limits of the available curriculum information.
 
----
+### Cases where V1 performed better
 
-## 5. V2 Wins
+**g004 — Competency-based education**
 
-There were no decisive V2 wins in this run.
+V1 explicitly explains skill mastery, personalized learning, real-life application and practical assessment. V2 covers several of these ideas but does not explain practical assessment as clearly.
 
-This means the experiment did not produce evidence that the additional citation instruction in V2 consistently improved answer quality across the 20-question golden set.
+**g005 — Experiential learning**
 
----
+V1 provides a concrete science-class example and clearly identifies three stages: Experience, Reflection and Application. These make the explanation easier for a Class 9 learner to understand. The judge's reverse-order explanation was inconsistent about which answer contained this three-stage structure, so the manual comparison was important.
 
-## 6. Position-Bias Findings
+### Overall observations
 
-Eight of the twenty comparisons were classified as ambiguous because the judge's decision changed after the candidate positions were reversed.
+- V2 can encourage more structured and context-aware answers.
+- V1 sometimes provides clearer examples and explanations.
+- Adding a citation instruction does not automatically produce a genuine source citation.
+- Some V2 answers state that no specific CBSE citation is available rather than citing an actual source.
+- The judge's position-bias rate is too high to make a confident prompt selection.
 
-### g003 — Role of assessment
+**Important experiment limitation:** The answer-generation script called the language model directly with each system prompt. It did not retrieve passages from the CBSE corpus. Therefore, this experiment compares prompt behaviour, not the quality of answers grounded in retrieved CBSE documents.
 
-In the forward comparison, the judge preferred V2 because it appeared more comprehensive.
+## 4. Decision
 
-After reversing the candidate positions, the judge rated the two answers as a tie.
+**Decision: Iterate before locking the prompt.**
 
-This indicates position-sensitive judging rather than a stable preference for V2.
+V2 is a useful direction because it encourages source awareness and discourages invented citations. However, the results do not establish that it is consistently better than V1.
 
-### g015 — Connecting learning outcomes and assessment
+The next iteration should be tested through the actual CBSE retrieval pipeline. The assistant should cite the source document and section when retrieved evidence provides that information, and should not invent citations when evidence is unavailable.
 
-In the forward comparison, the judge rated V1 and V2 as a tie.
+The 40% position-bias result should also be investigated before making a final decision about the prompt.
 
-After reversing the positions, the judge preferred V1.
-
-Again, the decision changed after the position flip, so the result was classified as ambiguous.
-
-These examples illustrate why the 40.0% position-bias rate needs to be taken seriously when interpreting the aggregate result.
-
----
-
-## 7. Findings
-
-1. V2 did not achieve any decisive wins over V1.
-2. V1 achieved two consistent wins.
-3. Half of the comparisons were ties (10/20).
-4. Eight comparisons were affected by position-sensitive judging.
-5. The 40.0% position-bias rate indicates that the pairwise judge was unstable for a substantial portion of this evaluation set.
-6. The additional citation instruction in V2 therefore did not demonstrate a clear improvement in this experiment.
-
----
-
-## 8. Decision
-
-The result is **inconclusive rather than a definitive win for V1**.
-
-Although V1 had two consistent wins and V2 had no decisive wins, the high 40.0% position-bias rate means the pairwise judge was not sufficiently stable to support a strong conclusion that V1 is objectively better.
-
-For the next iteration, the position-bias issue should be investigated before treating this prompt comparison as strong evidence for a prompt decision.
+For now, V2 is retained as the experimental candidate, but it is not declared the final production prompt.
