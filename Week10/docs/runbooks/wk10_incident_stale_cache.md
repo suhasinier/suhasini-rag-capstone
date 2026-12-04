@@ -1,175 +1,149 @@
 # 1. Incident: Stale CBSE Answer After Document Update
 
-**Summary:** The CBSE Knowledge Assistant continues returning an outdated answer from its semantic cache even after the corresponding source document has been updated.
+**Summary:** The CBSE Knowledge Assistant returns an outdated answer from its semantic cache even after the corresponding source document has been updated.
 
 ## 2. Symptoms
 
-- Users ask questions about a recently updated CBSE document but receive answers based on its older version.
-- The assistant repeatedly returns the same outdated information even after the document update was completed.
-- The document update operation reports successful tombstoning and ingestion of the updated document.
-- The response metadata indicates a semantic cache hit for the affected question, if cache-hit information is exposed.
-- Multiple users report the same outdated answer, indicating that the issue is not limited to one user's session.
+- Users receive answers based on an older version of a recently updated CBSE document.
+- The same outdated answer is repeatedly returned.
+- The document update reports successful tombstoning and ingestion.
+- Response metadata indicates a semantic cache hit.
+- Multiple users report the same outdated information.
 
 ## 3. Likely Root Cause
 
-The likely root cause is a stale entry in the SQLite semantic cache (`results.db`, table `query_cache`). When the CBSE source document was updated, the old answer may not have been invalidated from the cache. The assistant uses a similarity threshold of 0.95, so a question similar to the previously cached question may retrieve the old answer without performing fresh retrieval from the updated document. Since the document update and tombstone checks reportedly completed successfully, cache invalidation is the primary issue to investigate rather than assuming that the old document chunks are still being retrieved.
+The likely cause is that the assistant is reading an old entry from the SQLite semantic cache (`results.db`, table `query_cache`). A sufficiently similar question (similarity threshold 0.95) can return a stored answer without fresh retrieval. The update pipeline already clears the cache by default, so investigate whether the update and assistant processes are using different `results.db` files. The cache functions use a relative database path, which can resolve to different files when the processes run from different working directories. Also check whether an alternate update path skipped cache clearing.
 
 ## 4. Diagnostic Steps
 
-Run all commands from the `Week10` project directory.
+Run commands from the `Week10` directory. Confirm this is the same working directory used by the assistant process.
 
-**1. Confirm the semantic cache hit.**
+**1. Identify the database file and inspect cache statistics and matching questions.**
 
-```bash
-python3 - <<'PY'
-from src.rag.qdrant_rag import ask_rag
+```powershell
+@'
+import os
+import sqlite3
+from pathlib import Path
+from src.rag import cache
 
-question = "What is the CBSE scheme of studies for Class IX for 2026-27?"
-result = ask_rag(question)
+db = Path("./results.db").resolve()
+print("Working directory:", os.getcwd())
+print("Cache database:", db)
+print("Database exists:", db.exists())
 
-print("Cache hit:", result.get("cache_hit"))
-print("Matched question:", result.get("matched"))
-print("Similarity:", result.get("similarity"))
-print("Answer:", result.get("answer"))
-PY
+if db.exists():
+    print("Cache statistics:", cache.stats(str(db)))
+    conn = sqlite3.connect(str(db))
+    rows = conn.execute("""
+        SELECT question, answer, hit_count, created_ts
+        FROM query_cache
+        WHERE question LIKE '%CBSE%'
+        ORDER BY created_ts DESC
+        LIMIT 10
+    """).fetchall()
+    for row in rows:
+        print(row)
+    conn.close()
+'@ | python -
 ```
 
-Expected: `Cache hit: True`, similarity at or above `0.95`, and the outdated answer.
+Expected: The database path and cache statistics are displayed. Inspect matching questions and answers for an entry containing the outdated response. Compare its creation time with the document-update time.
 
-**2. Inspect live knowledge-base retrieval independently of the semantic cache.**
+**2. Inspect live retrieval independently of the semantic cache.**
 
-```bash
-python3 - <<'PY'
+```powershell
+@'
 from src.rag.retrieval import retrieve
 
 question = "What is the CBSE scheme of studies for Class IX for 2026-27?"
-results = retrieve(question, k=3)
-
-for item in results:
+for item in retrieve(question, k=3):
     doc = item["doc"]
     print("Source:", doc.get("source"))
     print("Deleted at:", doc.get("deleted_at"))
     print("Text:", doc.get("text", "")[:500])
-PY
+'@ | python -
 ```
 
-Expected: Relevant chunks from the updated CBSE source document. `Deleted at: None` for every returned chunk. Confirm that the retrieved text reflects the updated document. A tombstoned chunk or missing updated content indicates a separate knowledge-base retrieval problem.
+Expected: Relevant chunks from the updated document, with `Deleted at: None`. Tombstoned or missing updated content indicates a separate retrieval issue.
 
-**3. Inspect the semantic-cache state and affected question.**
+**3. Confirm whether the assistant is returning a cached answer.**
 
-```bash
-python3 - <<'PY'
-import sqlite3
-from src.rag import cache
+```powershell
+@'
+from src.rag.qdrant_rag import ask_rag
 
-print("Cache statistics:", cache.stats("./results.db"))
-
-conn = sqlite3.connect("./results.db")
-rows = conn.execute("""
-    SELECT question, answer, hit_count, created_ts
-    FROM query_cache
-    WHERE question LIKE '%scheme of studies%'
-    ORDER BY created_ts DESC
-""").fetchall()
-
-for row in rows:
-    print(row)
-
-conn.close()
-PY
+question = "What is the CBSE scheme of studies for Class IX for 2026-27?"
+result = ask_rag(question)
+print("Cache hit:", result.get("cache_hit"))
+print("Matched question:", result.get("matched"))
+print("Similarity:", result.get("similarity"))
+print("Answer:", result.get("answer"))
+'@ | python -
 ```
 
-Expected: Cache statistics show the existing entries. The affected question has a stored answer and creation timestamp. Compare `created_ts` with the document-update time. An entry created before the update and containing the old answer confirms cache staleness.
+Expected: `cache_hit: True`, similarity at or above `0.95`, and the affected answer. If it is a cache miss, this command may generate and store a new answer; interpret the result accordingly.
 
 ## 5. Fix
 
-**1. Clear the semantic cache.**
+**1. Clear the cache database used by the assistant.**
 
-Run from the `Week10` project directory.
+Run this from the assistant's actual working directory. Use the absolute database path confirmed during diagnosis.
 
-```bash
-python3 - <<'PY'
+```powershell
+@'
+from pathlib import Path
 from src.rag import cache
 
-cleared = cache.clear("./results.db")
-print("Cache entries cleared:", cleared)
-PY
+db = str(Path("./results.db").resolve())
+print("Clearing:", db)
+print("Entries cleared:", cache.clear(db))
+'@ | python -
 ```
 
-Expected: The number of deleted cache entries is displayed. This clears entries from the semantic cache table without deleting the knowledge base or its documents.
+Expected: The number of deleted cache entries is displayed. This clears semantic-cache entries, not the Qdrant knowledge base.
 
-**2. Confirm that the cache is empty.**
+**2. Confirm the cache is empty.**
 
-```bash
-python3 - <<'PY'
+```powershell
+@'
+from pathlib import Path
 from src.rag import cache
 
-print(cache.stats("./results.db"))
-PY
+db = str(Path("./results.db").resolve())
+print(cache.stats(db))
+'@ | python -
 ```
 
 Expected: `n_entries` is `0` and `total_hits` is `0`.
 
-**3. Re-ask the original question to generate a fresh answer.**
+**3. Ask the original question again.**
 
-```bash
-python3 - <<'PY'
+```powershell
+@'
 from src.rag.qdrant_rag import ask_rag
 
 question = "What is the CBSE scheme of studies for Class IX for 2026-27?"
 result = ask_rag(question)
-
 print("Cache hit:", result.get("cache_hit"))
 print("Answer:", result.get("answer"))
-PY
+'@ | python -
 ```
 
-Expected: `Cache hit: False` and an answer based on the updated CBSE document. The fresh answer is automatically stored in the semantic cache.
+Expected: `cache_hit: False` and an answer based on the updated CBSE content. The answer is stored in the cache.
 
 ## 6. Verification
 
-**1. Confirm that the first question generates a fresh answer.**
-
-Expected: `cache_hit: False`. The answer must reflect the updated CBSE document, not its previous version.
-
-**2. Ask the same question again.**
-
-```bash id="g0r5va"
-python3 - <<'PY'
-from src.rag.qdrant_rag import ask_rag
-
-question = "What is the CBSE scheme of studies for Class IX for 2026-27?"
-
-result = ask_rag(question)
-
-print("Cache hit:", result.get("cache_hit"))
-print("Answer:", result.get("answer"))
-PY
-```
-
-Expected: `cache_hit: True`. The returned answer must match the fresh answer generated in the previous step.
-
-**3. Confirm that the cache contains the refreshed entry.**
-
-```bash id="0y8l2f"
-python3 - <<'PY'
-from src.rag import cache
-
-print("Cache statistics:", cache.stats("./results.db"))
-PY
-```
-
-Expected: At least one cache entry exists, and the hit count reflects reuse of the refreshed answer.
+1. Confirm the first question after clearing the cache returns `cache_hit: False` and reflects the updated document.
+2. Ask the same question again and confirm `cache_hit: True` with the same refreshed answer.
+3. Run `cache.stats()` and confirm the refreshed entry exists.
 
 ## 7. Post-Incident Actions
 
-1. **Enforce cache invalidation during document updates.** The current `update_document.py` calls `ingest_or_update_source()`, which clears the semantic cache by default. Add a regression test or CI check to ensure future changes do not disable cache clearing during document updates.
-
-2. **Add a deployment safeguard.** Require document-update workflows to verify that the semantic cache has been cleared successfully before declaring an update complete.
-
-3. **Communicate with affected users.** Notify the six users who received the outdated CBSE answer that the assistant has been refreshed. Ask them to recheck the answer and provide the corrected information where necessary.
-
-4. **Improve cache monitoring.** Introduce cache-hit-rate monitoring and alert if the cache-hit rate remains above 90% for one hour. Investigate unusually high hit rates to identify possible cache-invalidation problems.
+1. Add a regression test to ensure document updates continue clearing the semantic cache by default.
+2. Standardise the cache database path so the update pipeline and assistant always use the same database.
+3. Notify the six affected users, explain the correction, and ask them to recheck the answer.
+4. Introduce cache-hit-rate monitoring. Investigate sustained rates above 90% over one hour as a monitoring signal, not as proof of a cache incident.
 
 ## 8. Time Budget
 
@@ -177,6 +151,5 @@ Expected: At least one cache entry exists, and the hit count reflects reuse of t
 |---|---:|
 | Diagnosis | 8 minutes |
 | Fix and cache verification | 3 minutes |
-| Post-incident actions and user communication | 15 minutes |
+| Post-incident actions and communication | 15 minutes |
 | **Total** | **Approximately 25 minutes** |
-
