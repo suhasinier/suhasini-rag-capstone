@@ -26,7 +26,7 @@ Root cause categories: retrieval / reranker / generation / question / corpus.
 
 For students who have not studied even one native Indian language in classes VI-VIII, a native Indian language will be compulsory for them in class IX [Curriculum_SecP1_2026-27#32].
 
-**Was the gold chunk in candidates (pre-rerank top-20)?** Yes. It was found at position 3 in the actual top-10 hybrid candidate list.
+**Was the gold chunk in candidates (actual pre-rerank top-10)?** Yes. It was found at position 3 in the actual top-10 hybrid candidate list.
 
 **Was the gold chunk in top-3 after rerank?** No. It moved to position 4.
 
@@ -60,7 +60,7 @@ For students who have not studied even one native Indian language in classes VI-
 
 The provided context does not specify a prescribed English textbook for Class IX.
 
-**Was the gold chunk in candidates (pre-rerank top-20)?** Yes. Chunk #86 was at position 1 in the actual top-10 hybrid candidate list. Chunk #87 was not in that candidate list.
+**Was the gold chunk in candidates (actual pre-rerank top-10)?** Yes. Chunk #86 was at position 1 in the actual top-10 hybrid candidate list. Chunk #87 was not in that candidate list.
 
 **Was the gold chunk in top-3 after rerank?** No. Neither expected chunk appeared in the final top 3 or top 5.
 
@@ -94,7 +94,7 @@ The provided context does not specify a prescribed English textbook for Class IX
 
 In Class IX, the marks are divided as follows: the written examination consists of 80 marks, and the internal assessment is worth 20 marks. The total for English is 100 marks, with the breakdown being 20 marks for reading skills, 30 marks for writing skills and grammar, 30 marks for language through literature, and 20 marks for internal assessment [Curriculum_SecP1_2026-27#144][English_LL_SecP1IX_2026-27#98].
 
-**Was the gold chunk in candidates (pre-rerank top-20)?** Yes. Expected chunk #88 appeared at position 6 and #97 at position 9 in the actual top-10 hybrid candidates.
+**Was the gold chunk in candidates (actual pre-rerank top-10)?** Yes. Expected chunk #88 appeared at position 6 and #97 at position 9 in the actual top-10 hybrid candidates.
 
 **Was the gold chunk in top-3 after rerank?** No. Neither expected chunk appeared in the final top 3 or top 5.
 
@@ -128,13 +128,13 @@ In Class IX, the marks are divided as follows: the written examination consists 
 
 The school should compare its Class IX Mathematics plan with the revised syllabus that emphasizes developing core mathematical competencies, including problem-solving, visualization, mathematical modeling, mathematical communication, computational thinking, and data analytics [Maths_SecP1IX_2026-27#1]. Additionally, it should ensure that the plan aligns with the guidelines for Mathematics as outlined in the NCERT and CBSE publications [Maths_SecP1IX_2026-27#87].
 
-**Was the gold chunk in candidates (pre-rerank top-20)?** Yes, partially. Expected chunks #1 and #7 appeared at positions 6 and 7 in the actual top-10 hybrid candidates. Expected chunks #8 and #27 were not retrieved in that candidate list.
+**Was the gold chunk in candidates (actual pre-rerank top-10)?** Yes, partially. Expected chunks #1 and #7 appeared at positions 6 and 7 in the actual top-10 hybrid candidates. Expected chunks #8 and #27 were not retrieved in that candidate list.
 
 **Was the gold chunk in top-3 after rerank?** No. Expected chunk #1 appeared at position 5 in the reranked top 5, while the other expected chunks did not appear there.
 
 **LLM answer quality given retrieved chunks:** Incomplete. The LLM identified mathematical competencies from chunk #1, but did not adequately cover the required content and unit structure represented in the other expected chunks.
 
-**Root cause:** reranker
+**Root cause:** retrieval / reranker
 
 **Why:** The hybrid candidate pool contained Maths chunks #1 and #7, but the reranker did not place either in the final top three. Other expected chunks (#8 and #27) were not present in the top-10 candidate pool. This indicates a reranking problem for the chunks that were retrieved, alongside a candidate-coverage limitation.
 
@@ -162,13 +162,13 @@ The school should compare its Class IX Mathematics plan with the revised syllabu
 
 The context does not provide specific strategies or methods for a teacher to use the Class IX Social Science syllabus to plan learning across its different subject areas. Therefore, I cannot answer the question based on the provided information.
 
-**Was the gold chunk in candidates (pre-rerank top-20)?** Yes, partially. Expected chunks #11 and #3 appeared at positions 2 and 8 in the actual top-10 hybrid candidate list. Expected chunk #8 was not retrieved.
+**Was the gold chunk in candidates (actual pre-rerank top-10)?** Yes, partially. Expected chunks #11 and #3 appeared at positions 2 and 8 in the actual top-10 hybrid candidate list. Expected chunk #8 was not retrieved.
 
 **Was the gold chunk in top-3 after rerank?** No. Expected chunk #3 appeared at position 5 in the reranked top 5. Expected chunk #11 was pushed out of the top 5.
 
 **LLM answer quality given retrieved chunks:** Incomplete. The LLM appropriately abstained because the final retrieved context did not contain enough information to address the question's different subject areas and learning expectations.
 
-**Root cause:** reranker
+**Root cause:** retrieval / reranker
 
 **Why:** The hybrid candidate pool contained Social Science chunks #11 and #3, but the reranker did not place either in the final top three. Expected chunk #8 was not present in the top-10 candidate pool. This indicates a reranking problem for the retrieved chunks, alongside a candidate-coverage limitation.
 
